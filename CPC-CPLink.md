@@ -337,6 +337,7 @@ Notes
 
 More notes on board construction are provided on the following pages:
 
+- [v1.0 CPC-CPLink Construction](https://github.com/revaldinho/cpc-cplink/blob/master/doc/cplink_v1.0_construction.md)
 - [v0.2 Prototype Construction](https://github.com/revaldinho/cpc-cplink/blob/master/doc/cplink_v0.2_construction.md)
 
 
