@@ -1,5 +1,6 @@
-# CPC-CPLINK v0.2 Construction
+This pages describes construction of the prototype only very briefly, since this card is now superseded by the v1.0 release version.
 
+Operation of the v0.2 and v1.0 cards is identical from a software point of view and component costs are very similar. However, the XC9536-PC44 CPLD is now hard to find and becoming more expensive, so this version of the card is not recommended for new builds.
 
 ## Circuit Board Component Placement
 
