@@ -325,3 +325,6 @@ More notes on board construction are provided on the following pages:
 - [v1.0 CPC-CPLink Construction](https://github.com/revaldinho/cpc-cplink/wiki/CPC-CPLINK-V1.0)
 - [v0.2 Prototype Construction](https://github.com/revaldinho/cpc-cplink/wiki/CPC-CPLINK-v0.2-Prototype)
 
+## License
+
+All programs and data files in this project are made available under the terms of the [GNU General Public License v3.](https://github.com/revaldinho/cpc_ram_expansion/blob/master/LICENSE)
