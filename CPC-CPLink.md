@@ -6,13 +6,15 @@ A co-processor link card for Amstrad CPC Computers
 ![Board Front Image](https://raw.githubusercontent.com/revaldinho/cpc-cplink/master/doc/CPCCPLINKFront.jpg)
 
 ### Outline 
-This is a generic coprocessor interface card for the CPC using a simple message passing protocol. Voltage level shifting components are included so that both 3V3 and 5V co-processors can be connected directly. Most likely the co-processor will be a RaspberryPi, but the First-In First-Out (FIFO) interface is suitable for other processors and systems too including Arduinos, Teensy and PIC MCUs.
+This is a generic coprocessor interface card for the CPC using a message passing protocol. Voltage level shifting components are included so that both 3V3 and 5V co-processors can be connected directly. Most likely the co-processor will be a RaspberryPi, but the First-In First-Out (FIFO) interface is suitable for other processors and systems too including Arduinos, Teensy and PIC MCUs.
 
 The FIFO is 16 bytes deep in both directions for communications between host and coprocessor. Handshaking flags need to be polled to determine when there is space to write new data into the FIFO, or when new data is available from the FIFO. 
 
 The project provides
 - PCB layout and schematics
 - Logic description in Verilog for the CPLD based prototype
+There will eventually be no FPGAs, CPLDs or GALs to program at all so the final version of the project can be built easily without any specialist equipment or knowledge. Co-processors other than the RaspberryPi will require an adapter card or cable.
+
 - Documentation
   - Circuit description and programming information
   - Bill of materials for full construction details
@@ -22,9 +24,9 @@ All code and documentation for this project is made available under the GPL3 ope
 
 ### Status
 
-Currently a protoype is in development in which the logic is being implemented using a small (but sadly now obsolete) Xilinx XC9536-PC44 CPLD. The first board has been built up and is successfully passing traffic back and forth between the CPC and a RaspberryPi Zero mounted on the back of, and powered by, the FIFO card.
+A first version of the card has been built and tested successfully. The prototype uses a small (but sadly now obsolete) Xilinx XC9536-PC44 CPLD to implement all logic other than level shifters and the FIFOs.
 
-The end goal of the project is to create a card using only standard, through hole mounted, 74 Series ICs and into which a RaspberryPi can be directly inserted. There will eventually be no FPGAs, CPLDs or GALs to program at all so the final version of the project can be built easily without any specialist equipment or knowledge. Co-processors other than the RaspberryPi will require an adapter card or cable.
+A second version of the card has been designed which uses only standard, through hole mounted, 74 Series ICs. New PCBs for this card should be available in early November. All behaviour should be identical between the two cards, so the prototypes are still good for all software development while waiting for the final version.
 
 ## Co-processor Interface
 
@@ -244,7 +246,6 @@ A 40W connector is provided for the coprocessor and is configured so that a Rasp
 
 The pin-out of the connector and RaspberryPi GPIO connections are shown below.
 
-
 ![Placement Image](https://raw.githubusercontent.com/revaldinho/cpc-cplink/master/doc/cplink_v0.2_40W.png)
 
 
@@ -293,7 +294,7 @@ The pin-out of the connector and RaspberryPi GPIO connections are shown below.
 
 Note that only the pins of the original RaspberryPi's 26W connector are used, so that the card is directly plug compatible with all Pis and with the IO board fitted in the [Fuze T2 keyboard](https://www.amazon.co.uk/FUZE-powered-Raspberry-RPi-FUZE-T2/dp/B00LMG57NQ) for both RPi1 and RPi2 revisions. However some GPIOs were renumbered after the very first Rev1 version of the RPi 1. The pin-out here applies to all current RaspberryPi models. For GPIO changes to use a Rev1 pi refer to [SwiftyGPIO](https://github.com/uraimo/SwiftyGPIO/wiki/GPIO-Pinout).
 
-### UART Interface
+### Coprocessor UART Interface
 
 When using a RaspberryPi the Pi's UART RxD and Txd Signals are both brought out to pins on a three pin header so that a serial debugger can be easily connected. Arduinos offer similar features so when adapting one of those into the 40 way socket these pins should connect to the appropriate Arduino IOs.
 
@@ -317,22 +318,6 @@ Depending on the FIFO board supply from the CPC it may be possible to power othe
  
 **WARNING** do not close J2 when any coprocessor is attached to the 40W connector and powered by an external (e.g. USB) supply.
 
-
-## Project Directory Structure
-
-```
-├── LICENSE      - project GPL3 license file
-├── README.md    - this description
-├── common_pcb   - common PCB control files 
-├── pcb          - netlister.py source for PCB design
-├── releases     - PCB layouts and CPLD code releases
-├── src          - CPLD code
-└── xilinx       - Xilinx work area
-```
-
-Notes
-- generic PCB layout files are provided in the releases directory but using the source directly requires use of the Eagle (freeware version) PCB software and the [netlister.py - netlist to PCB script generation project](https://github.com/revaldinho/netlister).
-
 ## Construction Details
 
 More notes on board construction are provided on the following pages:
@@ -340,10 +325,3 @@ More notes on board construction are provided on the following pages:
 - [v1.0 CPC-CPLink Construction](https://github.com/revaldinho/cpc-cplink/wiki/CPC-CPLINK-V1.0)
 - [v0.2 Prototype Construction](https://github.com/revaldinho/cpc-cplink/wiki/CPC-CPLINK-v0.2-Prototype)
 
-
-
-## Gallery
-
-![Board Front Image](https://raw.githubusercontent.com/revaldinho/cpc-cplink/master/doc/CPCCPLINKFront.jpg)
-![Board Rear Image](https://raw.githubusercontent.com/revaldinho/cpc-cplink/master/doc/CPCCPLINKRear.jpg)
-![Board in EXP4 Image](https://raw.githubusercontent.com/revaldinho/cpc-cplink/master/doc/CPCCPLINKinExpBoard.jpg)
