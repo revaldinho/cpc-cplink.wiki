@@ -11,6 +11,8 @@ All components _except_ for the Co-processor connector (HDR2) are fitted to the 
 
 All ICs should preferably be mounted in sockets. Take care to align all ICs in the correct orientation.
 
+**WARNING** - do NOT fit a link on J2 if providing external power to the co-processor.
+
 Note that the connector on the bottom edge should be a right-angled type (as listed in the BOM) to be able to plug into any of the backplane solutions.
 
 ## Bill of Materials
