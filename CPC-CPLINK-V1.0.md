@@ -15,9 +15,32 @@ Note that the connector on the bottom edge should be a right-angled type (as lis
 
 ## Bill of Materials
 
-A complete Bill of Materials is provided at [Digi-key](https://www.digikey.co.uk/short/pnv7fc)
+PCBs will be available from SeeedStudio once the final board design has been verified.
 
-All programs and data files in this project are made available under the terms of the [GNU General Public License v3.](https://github.com/revaldinho/cpc_ram_expansion/blob/master/LICENSE)
+A complete Bill of Materials is provided at [Digi-key](https://www.digikey.co.uk/short/pnv7fc).
+
+All parts with their Digi-Key reference codes and indicative pricing are listed in the table below, but simply clocking on the link above will build a shopping card at Digi-Key for you with all components already there.
+
+| Index	| Quantity | Part Number | Manufacturer Part Number | Description | Unit Price | Extended Price GBP |
+| ----- | -------- | ----------- | ------------------------ | ----------- | ---------- | ------------------ |
+| 1	| 1	| 1528-2831-ND	| 4079	| 2X20 SOCKET RISER HEADER FOR RPI	| 1.58	| £1.58 |
+| 2	| 11	| 399-4389-ND	| C330C105K5R5TA | CAP CER 1UF 50V X7R RADIAL	| 0.271	| £2.98 |
+| 3	| 1	| S1011EC-40-ND	| PRPC040SAAN-RC | CONN HEADER VERT 40POS 2.54MM | 0.53	| £0.53 |
+| 4	| 4	| AE9992-ND	| A 16-LC-TT	| CONN IC DIP SOCKET 16POS TIN	| 0.2	| £0.80 |
+| 5	| 1	| 296-9251-5-ND	| CD74HCT126E	| IC BUF NON-INVERT 5.5V 14DIP	| 0.49	| £0.49 |
+| 6	| 4	| 296-2117-5-ND	| CD74HCT40105E	| IC FIFO REGISTER 4X16 16DIP	| 0.67	| £2.68 |
+| 7	| 2	| AE9998-ND	| A 20-LC-TT	| CONN IC DIP SOCKET 20POS TIN	| 0.23	| £0.46 |
+| 8	| 2	| P15803CT-ND	| EEA-GA1E220H	| CAP ALUM 22UF 20% 25V RADIAL	| 0.22	| £0.44 |
+| 9	| 1	| 296-2157-5-ND	| CD74HCT4075E	| IC GATE OR 3CH 3-INP 14DIP	| 0.73	| £0.73 |
+| 10	| 2	| 296-41545-5-ND | CD74HCT27E	| IC GATE NOR 3CH 3-INP 14DIP	| 0.49	| £0.98 |
+| 11	| 2	| 296-8503-5-ND	| SN74LVC245AN	| IC TXRX NON-INVERT 3.6V 20DIP	| 0.48	| £0.96 |
+| 12	| 1	| 296-2111-5-ND	| CD74HCT30E	| IC GATE NAND 1CH 8-INP 14DIP	| 0.33	| £0.33 |
+| 13	| 5	| AE9989-ND	| A 14-LC-TT	| CONN IC DIP SOCKET 14POS TIN	| 0.18	| £0.90 |
+| 14	| 2	| S9344-ND	| SPC02SVJN-RC	| CONN JUMPER SHORTING .100" GOLD | 0.11 | £0.22 |
+| 15	| 1	| 3M157291-ND	| 30350-5002HB	| CONN HEADER R/A 50POS 2.54MM	| 0.9	| £0.90 |
+|	|	|		| |  |	Subtotal 	| £14.98 |
+|	|	|		| |  |	VAT	| £3.00  |
+|	|	|		| |  |	Total	| £17.98 |
 
 ## Build Options
 
@@ -25,5 +48,8 @@ The co-processor header, HDR2, provided in the BOM is a female socket intended t
 
 Jumper J2 is the power connector for HDR2, allowing the FIFO card to power the coprocessor. These pins can instead be replaced with a Schottky diode, anode connected to the FIFO board 5V supply (lower pin) and cathode connected to the HDR2 (upper pin). Using a Schottky eliminates any electrical issues when power is supplied both to the FIFO board and to the co-processor separately. However, when the FIFO board is used to power the co-processor there will be approximately 450mV drop over this diode, so the co-processor will receive only 4.5V rather than the full 5V.
 
+## License
+
+All programs and data files in this project are made available under the terms of the [GNU General Public License v3.](https://github.com/revaldinho/cpc_ram_expansion/blob/master/LICENSE)
 
 
