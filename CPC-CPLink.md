@@ -34,8 +34,8 @@ Full details of the connector pin assignments and GPIO assignments on RaspberryP
 | DATA | Bidirectional | 8 | Hi-Z | Data in and out of the FIFO card
 | DIR | Input | 1 | NA | Data Input Ready from FIFO card |
 | DOR | Input | 1 | NA | Data Output Ready from FIFO card | 
-| SI  | Output | 1 | 0 | Shift Data In to FIFO card | 
-| SOB | Output | 1 | 1 | Not Shift Data Out to FIFO card (active low) |
+| SI  | Output | 1 | 0 | Shift Data In to FIFO card (active low to high edge) | 
+| SOB | Output | 1 | 0 | Not Shift Data Out to FIFO card (active high to low edge) |
 | WriteNotRead | Output | 1 | 0 | Signal Write (1) or Read (0) to FIFO Card |
 
 ### Idle Pin States
@@ -49,7 +49,7 @@ When data is available to the copro, the DOR signal will go high.
 To read the data the copro runs through the following sequence
 
  1. Read data on the DATA inputs
- 2. Pulse the SOB signal low then high
+ 2. Pulse the SOB signal high then low
  
 ### Writing to the FIFO
 
@@ -61,7 +61,7 @@ To write data to the FIFO the copro runs through the following sequence
  2. Drive the byte to be written onto the DATA lines
  3. Pulse the SI signal high then low
 
-Take care that the SOB or SI pulse does not violate the minimum pulse width specification (~18MHz) in the [75HCT40105 Datasheet](https://assets.nexperia.com/documents/data-sheet/74HC40105.pdf)
+Take care that the SOB or SI pulse does not violate the minimum pulse width specification in the [75HCT40105 Datasheet](https://assets.nexperia.com/documents/data-sheet/74HC40105.pdf). In the C example (see the sw/rpi_c directory) I found that a 'delayMicroseconds(60)' is needed for the pulse width to get reliable operation at 5V.
 
 ## Host/CPC Interface
 
@@ -118,7 +118,7 @@ def setup_pins():
     gpio.setup(PIN_DIR, gpio.IN)
     gpio.setup(PIN_DOR, gpio.IN)
     gpio.setup(PIN_SI, gpio.OUT, initial=gpio.LOW)
-    gpio.setup(PIN_SOB, gpio.OUT, initial=gpio.HIGH)
+    gpio.setup(PIN_SOB, gpio.OUT, initial=gpio.LOW)
     gpio.setup(PIN_WNR, gpio.OUT, initial=gpio.LOW)
 
 def write_fifo_byte(txdata):
@@ -133,8 +133,8 @@ def write_fifo_byte(txdata):
 
 def read_fifo_byte():
     rcv = [gpio.input(b) for b in PIN_DATA]
-    gpio.output(PIN_SOB, gpio.LOW)
     gpio.output(PIN_SOB, gpio.HIGH)
+    gpio.output(PIN_SOB, gpio.LOW)
     return(rcv)
 
 if __name__ == "__main__":
@@ -194,6 +194,8 @@ Theoretically the data rate that the CPC can support is around 50KBytes/s, but y
 So, some faster CPC code is called for to do a better job and as a first stab at this there is a BCPL version of the CPC FIFO code in the sw/cpc_bcpl directory. This one is intended for compiling with Arnor's CPC BCPL and is already orders of magnitude faster than the BASIC. Here's the screenshot from the BCPL run with the Raspberry Pi still executing the same Python code, showing a 3675 Bytes/s transfer rate:
 
 ![BCPL Loopback screenshot](https://raw.githubusercontent.com/revaldinho/cpc-cplink/master/doc/RPi_loopback_BCPL.png)
+
+An improved [BCPL Example](https://raw.githubusercontent.com/revaldinho/cpc-cplink/sw/cpc_bcpl/fifo2.b) makes better use of the buffer by reading and writing until the buffer is empty or full respectively. Using this with the same code running on the Raspberry Pi boosts the throughput to about 6-7KBytes/s. At this point it's the interpreted Python on the Raspberry Pi which is now the bottleneck, so finally an example in C, again using the WiringPi library, is provided and now with this running the Pi a data rate of over 15KBytes/s can be obtained. Further improvements would be possible with better protocols, allowing the CPC to burst writes into the FIFO without needing to check flags each time.
 
 ## Hardware Configuration and Options
 
