@@ -197,6 +197,159 @@ So, some faster CPC code is called for to do a better job and as a first stab at
 
 An improved [BCPL Example](https://github.com/revaldinho/cpc-cplink/blob/master/sw/cpc_bcpl/fifo2.b) makes better use of the buffer by reading and writing until the buffer is empty or full respectively. Using this with the same code running on the Raspberry Pi boosts the throughput to about 6-7KBytes/s. At this point it's the interpreted Python on the Raspberry Pi which is now the bottleneck, so finally an example in C, again using the WiringPi library, is provided and now with this running the Pi a data rate of over 15KBytes/s can be obtained. Further improvements would be possible with better protocols, allowing the CPC to burst writes into the FIFO without needing to check flags each time.
 
+Below is a table showing data rates from combining the various example loopback programs for CPC and RaspberryPi Zero:
+
+<html>
+<table border=0 cellpadding=0 cellspacing=0 width=1027 style='border-collapse:
+ collapse;table-layout:fixed'>
+ <col width=63>
+ <col width=47>
+ <col width=133>
+ <col width=98 span=8>
+ <tr height=12>
+  <td height=12  width=294 colspan=3><b>Host</b></td>
+  <td width=392 colspan=4><b>Co-Processor</b></td>
+  <td width=98><b>Bytes</b></td>
+  <td width=98><b>Run Time</b></td>
+  <td width=98><b>Data rate</b></td>
+ </tr>
+ <tr height=12>
+  <td height=12 width=63><b>Machine</b></td>
+  <td width=133><b>Language</b></td>
+  <td width=98><b>Code</b></td>
+  <td width=98><b>Machine</b></td>
+  <td width=98><b>OS</b></td>
+  <td width=98><b>Language</b></td>
+  <td width=98><b>GPIO Lib</b></td>
+  <td width=98><b>Transferred</b></td>
+  <td width=98><b>(s)</b></td>
+  <td width=98><b>Bytes/s</b></td>
+ </tr>
+ <tr height=12>
+  <td height=12  width=63>CPC464</td>
+  <td width=133>Locomotive BASIC 1.2</td>
+  <td width=98>fifo.bas</td>
+  <td width=98>Pi Zero</td>
+  <td width=98>NA</td>
+  <td width=98>NA</td>
+  <td width=98>NA</td>
+  <td width=98>2048</td>
+  <td width=98>13.33</td>
+  <td width=98>153.6</td>
+ </tr>
+ <tr height=12>
+  <td height=12  width=63>CPC464</td>
+  <td width=133>Locomotive BASIC 1.2</td>
+  <td width=98>fifo.bas</td>
+  <td width=98>Pi Zero</td>
+  <td width=98>Raspbian</td>
+  <td width=98>Python</td>
+  <td width=98>RPi.GPIO</td>
+  <td width=98>2048</td>
+  <td width=98>13.33</td>
+  <td width=98>153.6</td>
+ </tr>
+ <tr height=12>
+  <td height=12  width=63>CPC464</td>
+  <td width=133>Locomotive BASIC 1.2</td>
+  <td width=98>fifo.bas</td>
+  <td width=98>Pi Zero</td>
+  <td width=98>Raspbian</td>
+  <td width=98>Python</td>
+  <td width=98>WiringPi</td>
+  <td width=98>2048</td>
+  <td width=98>13.33</td>
+  <td width=98>153.6</td>
+ </tr>
+ <tr height=12>
+  <td height=12  width=63>CPC6128</td>
+  <td width=133>Locomotive BASIC 1.2</td>
+  <td width=98>fifo.bas</td>
+  <td width=98>Pi Zero</td>
+  <td width=98>Raspbian</td>
+  <td width=98>C</td>
+  <td width=98>WiringPi</td>
+  <td width=98>2048</td>
+  <td width=98>13.33</td>
+  <td width=98>153.6</td>
+ </tr>
+ <tr height=12>
+  <td height=12  width=63>CPC464</td>
+  <td width=133>Arnor BCPL</td>
+  <td width=98>fifo.b</td>
+  <td width=98>Pi Zero</td>
+  <td width=98>Raspbian</td>
+  <td width=98>Python</td>
+  <td width=98>RPi.GPIO</td>
+  <td width=98>8192</td>
+  <td width=98>2.2</td>
+  <td width=98>3723.6</td>
+ </tr>
+ <tr height=12>
+  <td height=12  width=63>CPC464</td>
+  <td width=133>Arnor BCPL</td>
+  <td width=98>fifo.b</td>
+  <td width=98>Pi Zero</td>
+  <td width=98>Raspbian</td>
+  <td width=98>Python</td>
+  <td width=98>WiringPi</td>
+  <td width=98>8192</td>
+  <td width=98>2.2</td>
+  <td width=98>3723.6</td>
+ </tr>
+ <tr height=12>
+  <td height=12  width=63>CPC6128</td>
+  <td width=133>Arnor BCPL</td>
+  <td width=98>fifo.b</td>
+  <td width=98>Pi Zero</td>
+  <td width=98>Raspbian</td>
+  <td width=98>C</td>
+  <td width=98>WiringPi</td>
+  <td width=98>8192</td>
+  <td width=98>2.2</td>
+  <td width=98>3723.6</td>
+ </tr>
+ <tr height=12>
+  <td height=12  width=63>CPC6128</td>
+  <td width=133>Arnor BCPL&nbsp;</td>
+  <td width=98>fifo2.b</td>
+  <td width=98>Pi Zero</td>
+  <td width=98>Raspbian</td>
+  <td width=98>Python</td>
+  <td width=98>RPi.GPIO</td>
+  <td width=98>8192</td>
+  <td width=98>1.42</td>
+  <td width=98>5769</td>
+ </tr>
+ <tr height=12>
+  <td height=12  width=63>CPC6128</td>
+  <td width=133>Arnor BCPL</td>
+  <td width=98>fifo2.b</td>
+  <td width=98>Pi Zero</td>
+  <td width=98>Raspbian</td>
+  <td width=98>Python</td>
+  <td width=98>WiringPi</td>
+  <td width=98>8192</td>
+  <td width=98>1.38</td>
+  <td width=98>5936.2</td>
+ </tr>
+ <tr height=12>
+  <td height=12  width=63>CPC6128</td>
+  <td width=133>Arnor BCPL</td>
+  <td width=98>fifo2.b</td>
+  <td width=98>Pi Zero</td>
+  <td width=98>Raspbian</td>
+  <td width=98>C</td>
+  <td width=98>WiringPi</td>
+  <td width=98>8192</td>
+  <td width=98>0.52</td>
+  <td width=98>15753.8</td>
+ </tr>
+</table>
+
+
+</html>
+
 ## Hardware Configuration and Options
 
 A simplified view of the circuit is shown below
