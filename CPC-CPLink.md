@@ -139,12 +139,12 @@ def read_fifo_byte():
 
 if __name__ == "__main__":
     setup_pins()
-    write_queue = deque(maxlen=1024)
+    write_queue = deque(maxlen=8192)
     while True:
         if gpio.input(PIN_DOR):
             write_queue.append(read_fifo_byte())
         if len(write_queue)>0 and gpio.input(PIN_DIR):
-            write_fifo_byte(write_queue.pop())
+            write_fifo_byte(write_queue.popleft())
 ```
 
 The BASIC code for the CPC creates  an array of 1024 random bytes, transmits the bytes to the RPi and receives them back from the RPi before checking that received data matches transmission and reporting data rates and any errors
@@ -196,8 +196,6 @@ So, some faster CPC code is called for to do a better job and as a first stab at
 ![BCPL Loopback screenshot](https://raw.githubusercontent.com/revaldinho/cpc-cplink/master/doc/RPi_loopback_BCPL.png)
 
 An improved [BCPL Example](https://github.com/revaldinho/cpc-cplink/blob/master/sw/cpc_bcpl/fifo2.b) makes better use of the buffer by reading and writing until the buffer is empty or full respectively. This boosts the throughput to about 6KBytes/s. At this point it's the interpreted Python on the Raspberry Pi which is the bottleneck, so finally an [example in C](https://github.com/revaldinho/cpc-cplink/blob/master/sw/rpi_c/loopback_wpi.c) is provided, again using the WiringPi library, and now with this running on the Pi a data rate of over 45KBytes/s can be obtained. Further improvements would be possible with better protocols, allowing the CPC to burst writes into the FIFO without needing to check flags each time.
-
-![BCPL Loopback screenshot](https://raw.githubusercontent.com/revaldinho/cpc-cplink/master/doc/RPi_C_loopback_BCPL.png)
 
 Below is a table showing data rates from combining the various example loopback programs for CPC and RaspberryPi Zero:
 
