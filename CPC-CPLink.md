@@ -195,7 +195,9 @@ So, some faster CPC code is called for to do a better job and as a first stab at
 
 ![BCPL Loopback screenshot](https://raw.githubusercontent.com/revaldinho/cpc-cplink/master/doc/RPi_loopback_BCPL.png)
 
-An improved [BCPL Example](https://github.com/revaldinho/cpc-cplink/blob/master/sw/cpc_bcpl/fifo2.b) makes better use of the buffer by reading and writing until the buffer is empty or full respectively. This boosts the throughput to about 6KBytes/s. At this point it's the interpreted Python on the Raspberry Pi which is the bottleneck, so finally an [example in C](https://github.com/revaldinho/cpc-cplink/blob/master/sw/rpi_c/loopback_wpi.c) is provided, again using the WiringPi library, and now with this running on the Pi a data rate of over 45KBytes/s can be obtained. Further improvements would be possible with better protocols, allowing the CPC to burst writes into the FIFO without needing to check flags each time.
+An improved [BCPL Example](https://github.com/revaldinho/cpc-cplink/blob/master/sw/cpc_bcpl/fifo2.b) makes better use of the buffer by reading and writing until the buffer is empty or full respectively. This boosts the throughput to about 6KBytes/s. At this point it's the interpreted Python on the Raspberry Pi which is the bottleneck, so finally an [example in C](https://github.com/revaldinho/cpc-cplink/blob/master/sw/rpi_c/loopback_wpi.c) is provided, again using the WiringPi library, and now with this running on the Pi a data rate of over 45KBytes/s can be obtained. In fact the Pi is easily able to keep up with the CPC, so moving to a block transfer mode where only the Pi checks the FIFO flags doubles this data rate, as shown in the screenshot below.
+
+![BCPL Loopback screenshot](https://raw.githubusercontent.com/revaldinho/cpc-cplink/master/doc/RPi_C_loopback_BCPL.png)
 
 Below is a table showing data rates from combining the various example loopback programs for CPC and RaspberryPi Zero:
 
@@ -336,7 +338,7 @@ Below is a table showing data rates from combining the various example loopback 
  <tr height=12>
   <td height=12  width=63>CPC6128</td>
   <td width=133>Arnor BCPL</td>
-  <td width=98>fifo2.b</td>
+  <td width=98>fifo2.b (byte mode)</td>
   <td width=98>Pi Zero</td>
   <td width=98>Raspbian</td>
   <td width=98>C</td>
@@ -344,6 +346,18 @@ Below is a table showing data rates from combining the various example loopback 
   <td width=98>16384</td>
   <td width=98>0.36</td>
   <td width=98>45511</td>
+ </tr>
+ <tr height=12>
+  <td height=12  width=63>CPC6128</td>
+  <td width=133>Arnor BCPL</td>
+  <td width=98>fifo2.b (burst mode)</td>
+  <td width=98>Pi Zero</td>
+  <td width=98>Raspbian</td>
+  <td width=98>C</td>
+  <td width=98>WiringPi</td>
+  <td width=98>16384</td>
+  <td width=98>0.18</td>
+  <td width=98>91022</td>
  </tr>
 </table>
 </html>
