@@ -195,7 +195,7 @@ So, some faster CPC code is called for to do a better job and as a first stab at
 
 ![BCPL Loopback screenshot](https://raw.githubusercontent.com/revaldinho/cpc-cplink/master/doc/RPi_loopback_BCPL.png)
 
-An improved [BCPL Example](https://github.com/revaldinho/cpc-cplink/blob/master/sw/cpc_bcpl/fifo2.b) makes better use of the buffer by reading and writing until the buffer is empty or full respectively. This boosts the throughput to about 6KBytes/s. At this point it's the interpreted Python on the Raspberry Pi which is the bottleneck, so finally an [example in C](https://github.com/revaldinho/cpc-cplink/blob/master/sw/rpi_c/loopback_wpi.c) is provided, again using the WiringPi library, and now with this running on the Pi a data rate of over 40KBytes/s can be obtained. Further improvements would be possible with better protocols, allowing the CPC to burst writes into the FIFO without needing to check flags each time.
+An improved [BCPL Example](https://github.com/revaldinho/cpc-cplink/blob/master/sw/cpc_bcpl/fifo2.b) makes better use of the buffer by reading and writing until the buffer is empty or full respectively. This boosts the throughput to about 6KBytes/s. At this point it's the interpreted Python on the Raspberry Pi which is the bottleneck, so finally an [example in C](https://github.com/revaldinho/cpc-cplink/blob/master/sw/rpi_c/loopback_wpi.c) is provided, again using the WiringPi library, and now with this running on the Pi a data rate of over 45KBytes/s can be obtained. Further improvements would be possible with better protocols, allowing the CPC to burst writes into the FIFO without needing to check flags each time.
 
 ![BCPL Loopback screenshot](https://raw.githubusercontent.com/revaldinho/cpc-cplink/master/doc/RPi_C_loopback_BCPL.png)
 
@@ -319,9 +319,9 @@ Below is a table showing data rates from combining the various example loopback 
   <td width=98>Raspbian</td>
   <td width=98>Python</td>
   <td width=98>RPi.GPIO</td>
-  <td width=98>8192</td>
-  <td width=98>1.42</td>
-  <td width=98>5769</td>
+  <td width=98>16384</td>
+  <td width=98>2.98</td>
+  <td width=98>5498</td>
  </tr>
  <tr height=12>
   <td height=12  width=63>CPC6128</td>
@@ -331,9 +331,9 @@ Below is a table showing data rates from combining the various example loopback 
   <td width=98>Raspbian</td>
   <td width=98>Python</td>
   <td width=98>WiringPi</td>
-  <td width=98>8192</td>
-  <td width=98>1.38</td>
-  <td width=98>5936.2</td>
+  <td width=98>16384</td>
+  <td width=98>2.74</td>
+  <td width=98>5979</td>
  </tr>
  <tr height=12>
   <td height=12  width=63>CPC6128</td>
@@ -343,56 +343,14 @@ Below is a table showing data rates from combining the various example loopback 
   <td width=98>Raspbian</td>
   <td width=98>C</td>
   <td width=98>WiringPi</td>
-  <td width=98>8192</td>
-  <td width=98>0.20</td>
-  <td width=98>40960</td>
+  <td width=98>16384</td>
+  <td width=98>0.36</td>
+  <td width=98>45511</td>
  </tr>
 </table>
-
-
 </html>
 
 ## Hardware Configuration and Options
-
-A simplified view of the circuit is shown below
-
-
-```
-       +3V3      so     dor         data      WnR  dir        si  
-        _
- pi3v3 |o|J1      |         |         /\      |      |          |
-       |o|        V         ^         \/      V '0'  ^    1 0   V
-       |o|       _|_________|_________||______|_|____|____|_|___|_   
-        |       | A         B     :   A     DIR OEB: B    G OEB A |  
- +5V ---+       |                 :    2x LVC245   :              |  
-        |       |_B____B_____A____:___B____________:_A__________B_|  
-       |o|J2      |    |     |        ||             |          |    
-  Pi5V |o|        |    |     |        **=======**    |          |    
-                  |    |     |        ||       ||    |          |    
-                  V 1  V     ^ 1      /\ 8     \/    ^ 1        V 1  
-               ___|____|_____|________||__    _||____|______ ___|__________
-              | sob   oeb   dor      dout |  | din  dir         si         |
-              |                           |  |                             |
-              |    FIFO0 16x4b Pair (HCT) |  | FIFO1 16x4b Pair (HCT)      |
-              |     Host->Pi              |  | Pi -> Host                  |
-              |                           |  |                             |
-              |    si dir reset     din   |  | sob dor reset    oeb   dout |
-              |___________________________|  |_____________________________|
-                   |   |   |         ||         |   |   |        |    ||
-                   ^   V   ^         /\         ^   V   ^        ^    \/
-           ______  |   |   |         ||         |   |   |        |    ||
-adr     ==|      |-+   |   |         ||         |   |   |        |    ||
-ioreq_b --| Glue |-----+   |         ||         |   |   |        |    ||
-wr_b    --| Logic|---------+---------||---------|---|---+        |    ||
-rd_b    --|      |-------------------||---------+   |            |    ||
-reset_b --|      |-------------------||-------------+            |    ||
-          |______|-------------------||--------------------------+    ||
-             ||                      ||                               ||  
-data    =====**======================**===============================**
-```
-
-Notes
-- Glue logic implemented in CPLD in prototype but replaced with 74 series logic in final version
 
 ### Coprocessor Physical Interface
 
