@@ -574,8 +574,8 @@ rt
   <td class=xl26 width=53>Python</td>
   <td class=xl26 width=53>WiringPi</td>
   <td class=xl27 width=62>16384</td>
-  <td class=xl27 width=55>0.36</td>
-  <td class=xl27 width=59>45511.1</td>
+  <td class=xl27 width=55>2.56</td>
+  <td class=xl27 width=59>6400</td>
   <td class=xl28 width=258>Multi byte transfers, checking status each byte</td>
  </tr>
  <tr height=14>
