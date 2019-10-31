@@ -206,177 +206,470 @@ An improved [BCPL Example](https://github.com/revaldinho/cpc-cplink/blob/master/
 Below is a table showing data rates from combining the various example loopback programs for CPC and RaspberryPi Zero:
 
 <html>
-<table border=0 cellpadding=0 cellspacing=0 width=1027 style='border-collapse:
+
+<head>
+<meta http-equiv=Content-Type content="text/html; charset=macintosh">
+<meta name=ProgId content=Excel.Sheet>
+<meta name=Generator content="Microsoft Excel 2008">
+<style>
+<!--table {}
+.style0
+	{text-align:general;
+	vertical-align:bottom;
+	white-space:nowrap;
+	color:windowtext;
+	font-size:10.0pt;
+	font-weight:400;
+	font-style:normal;
+	text-decoration:none;
+	font-family:Verdana;
+	border:none;}
+td
+	{padding-top:1px;
+	padding-right:1px;
+	padding-left:1px;
+	color:windowtext;
+	font-size:10.0pt;
+	font-weight:400;
+	font-style:normal;
+	text-decoration:none;
+	font-family:Verdana;
+	text-align:general;
+	vertical-align:bottom;
+	border:none;
+	white-space:nowrap;}
+.xl24
+	{color:black;
+	font-family:Calibri;
+	border-top:none;
+	border-right:1.0pt solid black;
+	border-bottom:1.0pt solid black;
+	border-left:none;
+	white-space:normal;}
+.xl25
+	{color:black;
+	font-family:Calibri;
+	border-top:none;
+	border-right:none;
+	border-bottom:none;
+	border-left:1.0pt solid black;
+	white-space:normal;}
+.xl26
+	{color:black;
+	font-family:Calibri;
+	white-space:normal;}
+.xl27
+	{color:black;
+	font-family:Calibri;
+	text-align:right;
+	white-space:normal;}
+.xl28
+	{color:black;
+	font-family:Calibri;
+	border-top:none;
+	border-right:1.0pt solid black;
+	border-bottom:none;
+	border-left:none;
+	white-space:normal;}
+.xl29
+	{color:#DD0806;
+	font-family:Calibri;
+	text-align:right;
+	white-space:normal;}
+.xl30
+	{color:black;
+	font-family:Calibri;
+	border-top:none;
+	border-right:none;
+	border-bottom:1.0pt solid black;
+	border-left:1.0pt solid black;
+	white-space:normal;}
+.xl31
+	{color:black;
+	font-family:Calibri;
+	border-top:none;
+	border-right:none;
+	border-bottom:1.0pt solid black;
+	border-left:none;
+	white-space:normal;}
+.xl32
+	{color:black;
+	font-family:Calibri;
+	text-align:right;
+	border-top:none;
+	border-right:none;
+	border-bottom:1.0pt solid black;
+	border-left:none;
+	white-space:normal;}
+.xl33
+	{color:white;
+	font-weight:700;
+	font-family:Calibri;
+	border-top:1.0pt solid windowtext;
+	border-right:none;
+	border-bottom:none;
+	border-left:1.0pt solid windowtext;
+	background:gray;
+	white-space:normal;}
+.xl34
+	{color:white;
+	font-weight:700;
+	font-family:Calibri;
+	border-top:1.0pt solid windowtext;
+	border-right:none;
+	border-bottom:none;
+	border-left:none;
+	background:gray;}
+.xl35
+	{color:white;
+	font-weight:700;
+	font-family:Calibri;
+	border-top:1.0pt solid windowtext;
+	border-right:none;
+	border-bottom:none;
+	border-left:none;
+	background:gray;
+	white-space:normal;}
+.xl36
+	{color:white;
+	font-weight:700;
+	font-family:Calibri;
+	border-top:none;
+	border-right:none;
+	border-bottom:1.0pt solid windowtext;
+	border-left:1.0pt solid windowtext;
+	background:gray;
+	white-space:normal;}
+.xl37
+	{color:white;
+	font-weight:700;
+	font-family:Calibri;
+	border-top:none;
+	border-right:none;
+	border-bottom:1.0pt solid windowtext;
+	border-left:none;
+	background:gray;
+	white-space:normal;}
+.xl38
+	{color:white;
+	font-weight:700;
+	font-family:Calibri;
+	text-align:center;
+	border-top:none;
+	border-right:none;
+	border-bottom:1.0pt solid windowtext;
+	border-left:none;
+	background:gray;
+	white-space:normal;}
+.xl39
+	{color:white;
+	font-weight:700;
+	font-family:Calibri;
+	border-top:1.0pt solid windowtext;
+	border-right:1.0pt solid windowtext;
+	border-bottom:none;
+	border-left:none;
+	background:gray;
+	white-space:normal;}
+.xl40
+	{color:white;
+	font-weight:700;
+	font-family:Calibri;
+	border-top:none;
+	border-right:1.0pt solid windowtext;
+	border-bottom:1.0pt solid windowtext;
+	border-left:none;
+	background:gray;
+	white-space:normal;}
+ruby
+	{ruby-align:left;}
+rt
+	{color:windowtext;
+	font-size:8.0pt;
+	font-weight:400;
+	font-style:normal;
+	text-decoration:none;
+	font-family:Verdana;
+	display:none;}
+-->
+</style>
+</head>
+
+<body link="#0000d4" vlink="#993366">
+
+<table border=0 cellpadding=0 cellspacing=0 width=890 style='border-collapse:
  collapse;table-layout:fixed'>
- <col width=63>
- <col width=47>
- <col width=133>
- <col width=98 span=8>
- <tr height=12>
-  <td height=12  width=294 colspan=3><b>Host</b></td>
-  <td width=392 colspan=4><b>Co-Processor</b></td>
-  <td width=98><b>Bytes</b></td>
-  <td width=98><b>Run Time</b></td>
-  <td width=98><b>Data rate</b></td>
+ <col width=55 span=2>
+ <col width=98>
+ <col width=41>
+ <col width=49>
+ <col width=52>
+ <col width=53 span=2>
+ <col width=62>
+ <col width=55>
+ <col width=59>
+ <col width=258>
+ <tr height=14>
+  <td height=14 class=xl33 width=55>Host</td>
+  <td class=xl35 width=55>&nbsp;</td>
+  <td class=xl35 width=98>&nbsp;</td>
+  <td class=xl35 width=41>&nbsp;</td>
+  <td class=xl34 colspan=2 width=101>Co-Processor</td>
+  <td class=xl35 width=53>&nbsp;</td>
+  <td class=xl35 width=53>&nbsp;</td>
+  <td class=xl35 width=62>Bytes</td>
+  <td class=xl35 width=55>Run Time</td>
+  <td class=xl35 width=59>Data rate</td>
+  <td class=xl39 width=258>Comment</td>
  </tr>
- <tr height=12>
-  <td height=12 width=63><b>Machine</b></td>
-  <td width=133><b>Language</b></td>
-  <td width=98><b>Code</b></td>
-  <td width=98><b>Machine</b></td>
-  <td width=98><b>OS</b></td>
-  <td width=98><b>Language</b></td>
-  <td width=98><b>GPIO Lib</b></td>
-  <td width=98><b>Transferred</b></td>
-  <td width=98><b>(s)</b></td>
-  <td width=98><b>Bytes/s</b></td>
+ <tr height=15>
+  <td height=15 class=xl36 width=55>Machine</td>
+  <td class=xl37 width=55>OS</td>
+  <td class=xl37 width=98>Language</td>
+  <td class=xl37 width=41>Code</td>
+  <td class=xl37 width=49>Machine</td>
+  <td class=xl37 width=52>OS</td>
+  <td class=xl37 width=53>Language</td>
+  <td class=xl37 width=53>GPIO Lib</td>
+  <td class=xl38 width=62>Transferred</td>
+  <td class=xl38 width=55>(s)</td>
+  <td class=xl38 width=59>Bytes/s</td>
+  <td class=xl40 width=258>&nbsp;</td>
  </tr>
- <tr height=12>
-  <td height=12  width=63>CPC464</td>
-  <td width=133>Locomotive BASIC 1.2</td>
-  <td width=98>fifo.bas</td>
-  <td width=98>Pi Zero</td>
-  <td width=98>NA</td>
-  <td width=98>NA</td>
-  <td width=98>NA</td>
-  <td width=98>2048</td>
-  <td width=98>13.33</td>
-  <td width=98>153.6</td>
+ <tr height=14>
+  <td height=14 class=xl25 width=55>CPC464</td>
+  <td class=xl26 width=55>AMSDOS</td>
+  <td class=xl26 width=98>Locomotive BASIC 1.2</td>
+  <td class=xl26 width=41>fifo.bas</td>
+  <td class=xl26 width=49>Pi Zero</td>
+  <td class=xl26 width=52>NA</td>
+  <td class=xl26 width=53>NA</td>
+  <td class=xl26 width=53>NA</td>
+  <td class=xl27 width=62>2048</td>
+  <td class=xl27 width=55>13.33</td>
+  <td class=xl27 width=59>153.6</td>
+  <td class=xl28 width=258>Baseline test, checking BASIC runtime ignoring FIFO
+  flags</td>
  </tr>
- <tr height=12>
-  <td height=12  width=63>CPC464</td>
-  <td width=133>Locomotive BASIC 1.2</td>
-  <td width=98>fifo.bas</td>
-  <td width=98>Pi Zero</td>
-  <td width=98>Raspbian</td>
-  <td width=98>Python</td>
-  <td width=98>RPi.GPIO</td>
-  <td width=98>2048</td>
-  <td width=98>13.33</td>
-  <td width=98>153.6</td>
+ <tr height=14>
+  <td height=14 class=xl25 width=55>CPC464</td>
+  <td class=xl26 width=55>AMSDOS</td>
+  <td class=xl26 width=98>Locomotive BASIC 1.2</td>
+  <td class=xl26 width=41>fifo.bas</td>
+  <td class=xl26 width=49>Pi Zero</td>
+  <td class=xl26 width=52>Raspbian</td>
+  <td class=xl26 width=53>Python</td>
+  <td class=xl26 width=53>RPi.GPIO</td>
+  <td class=xl27 width=62>2048</td>
+  <td class=xl27 width=55>13.33</td>
+  <td class=xl27 width=59>153.6</td>
+  <td class=xl28 width=258>&nbsp;</td>
  </tr>
- <tr height=12>
-  <td height=12  width=63>CPC464</td>
-  <td width=133>Locomotive BASIC 1.2</td>
-  <td width=98>fifo.bas</td>
-  <td width=98>Pi Zero</td>
-  <td width=98>Raspbian</td>
-  <td width=98>Python</td>
-  <td width=98>WiringPi</td>
-  <td width=98>2048</td>
-  <td width=98>13.33</td>
-  <td width=98>153.6</td>
+ <tr height=14>
+  <td height=14 class=xl25 width=55>CPC464</td>
+  <td class=xl26 width=55>AMSDOS</td>
+  <td class=xl26 width=98>Locomotive BASIC 1.2</td>
+  <td class=xl26 width=41>fifo.bas</td>
+  <td class=xl26 width=49>Pi Zero</td>
+  <td class=xl26 width=52>Raspbian</td>
+  <td class=xl26 width=53>Python</td>
+  <td class=xl26 width=53>WiringPi</td>
+  <td class=xl27 width=62>2048</td>
+  <td class=xl27 width=55>13.33</td>
+  <td class=xl27 width=59>153.6</td>
+  <td class=xl28 width=258>&nbsp;</td>
  </tr>
- <tr height=12>
-  <td height=12  width=63>CPC6128</td>
-  <td width=133>Locomotive BASIC 1.2</td>
-  <td width=98>fifo.bas</td>
-  <td width=98>Pi Zero</td>
-  <td width=98>Raspbian</td>
-  <td width=98>C</td>
-  <td width=98>WiringPi</td>
-  <td width=98>2048</td>
-  <td width=98>13.33</td>
-  <td width=98>153.6</td>
+ <tr height=14>
+  <td height=14 class=xl25 width=55>CPC6128</td>
+  <td class=xl26 width=55>AMSDOS</td>
+  <td class=xl26 width=98>Locomotive BASIC 1.2</td>
+  <td class=xl26 width=41>fifo.bas</td>
+  <td class=xl26 width=49>Pi Zero</td>
+  <td class=xl26 width=52>Raspbian</td>
+  <td class=xl26 width=53>C</td>
+  <td class=xl26 width=53>WiringPi</td>
+  <td class=xl27 width=62>2048</td>
+  <td class=xl27 width=55>13.33</td>
+  <td class=xl27 width=59>153.6</td>
+  <td class=xl28 width=258>&nbsp;</td>
  </tr>
- <tr height=12>
-  <td height=12  width=63>CPC464</td>
-  <td width=133>Arnor BCPL</td>
-  <td width=98>fifo.b</td>
-  <td width=98>Pi Zero</td>
-  <td width=98>Raspbian</td>
-  <td width=98>Python</td>
-  <td width=98>RPi.GPIO</td>
-  <td width=98>8192</td>
-  <td width=98>2.2</td>
-  <td width=98>3723.6</td>
+ <tr height=14>
+  <td height=14 class=xl25 width=55>CPC6128</td>
+  <td class=xl26 width=55>AMSDOS</td>
+  <td class=xl26 width=98>Arnor BCPL/asm</td>
+  <td class=xl26 width=41>fifo.b</td>
+  <td class=xl26 width=49>Pi Zero</td>
+  <td class=xl26 width=52>Raspbian</td>
+  <td class=xl26 width=53>Python</td>
+  <td class=xl26 width=53>RPi.GPIO</td>
+  <td class=xl27 width=62>16384</td>
+  <td class=xl27 width=55>4.12</td>
+  <td class=xl27 width=59>3976.7</td>
+  <td class=xl28 width=258>Single byte transfers, checking status each byte</td>
  </tr>
- <tr height=12>
-  <td height=12  width=63>CPC464</td>
-  <td width=133>Arnor BCPL</td>
-  <td width=98>fifo.b</td>
-  <td width=98>Pi Zero</td>
-  <td width=98>Raspbian</td>
-  <td width=98>Python</td>
-  <td width=98>WiringPi</td>
-  <td width=98>8192</td>
-  <td width=98>2.2</td>
-  <td width=98>3723.6</td>
+ <tr height=14>
+  <td height=14 class=xl25 width=55>CPC6128</td>
+  <td class=xl26 width=55>AMSDOS</td>
+  <td class=xl26 width=98>Arnor BCPL/asm</td>
+  <td class=xl26 width=41>fifo.b</td>
+  <td class=xl26 width=49>Pi Zero</td>
+  <td class=xl26 width=52>Raspbian</td>
+  <td class=xl26 width=53>Python</td>
+  <td class=xl26 width=53>RPi.GPIO</td>
+  <td class=xl27 width=62>16384</td>
+  <td class=xl27 width=55>2.8</td>
+  <td class=xl27 width=59>5851.4</td>
+  <td class=xl28 width=258>Multi byte transfers, checking status each byte</td>
  </tr>
- <tr height=12>
-  <td height=12  width=63>CPC6128</td>
-  <td width=133>Arnor BCPL</td>
-  <td width=98>fifo.b</td>
-  <td width=98>Pi Zero</td>
-  <td width=98>Raspbian</td>
-  <td width=98>C</td>
-  <td width=98>WiringPi</td>
-  <td width=98>8192</td>
-  <td width=98>2.2</td>
-  <td width=98>3723.6</td>
+ <tr height=14>
+  <td height=14 class=xl25 width=55>CPC6128</td>
+  <td class=xl26 width=55>AMSDOS</td>
+  <td class=xl26 width=98>Arnor BCPL/asm</td>
+  <td class=xl26 width=41>fifo.b</td>
+  <td class=xl26 width=49>Pi Zero</td>
+  <td class=xl26 width=52>Raspbian</td>
+  <td class=xl26 width=53>Python</td>
+  <td class=xl26 width=53>RPi.GPIO</td>
+  <td class=xl27 width=62>16384</td>
+  <td class=xl29 width=55>FAIL</td>
+  <td class=xl29 width=59>NA</td>
+  <td class=xl28 width=258>Block transfer mode, no status checks</td>
  </tr>
- <tr height=12>
-  <td height=12  width=63>CPC6128</td>
-  <td width=133>Arnor BCPL&nbsp;</td>
-  <td width=98>fifo2.b</td>
-  <td width=98>Pi Zero</td>
-  <td width=98>Raspbian</td>
-  <td width=98>Python</td>
-  <td width=98>RPi.GPIO</td>
-  <td width=98>16384</td>
-  <td width=98>2.98</td>
-  <td width=98>5498</td>
+ <tr height=14>
+  <td height=14 class=xl25 width=55>CPC6128</td>
+  <td class=xl26 width=55>AMSDOS</td>
+  <td class=xl26 width=98>Arnor BCPL/asm</td>
+  <td class=xl26 width=41>fifo.b</td>
+  <td class=xl26 width=49>Pi Zero</td>
+  <td class=xl26 width=52>Raspbian</td>
+  <td class=xl26 width=53>Python</td>
+  <td class=xl26 width=53>RPi.GPIO</td>
+  <td class=xl27 width=62>16384</td>
+  <td class=xl29 width=55>FAIL</td>
+  <td class=xl29 width=59>NA</td>
+  <td class=xl28 width=258>Block transfer mode, no status checks, unrolled 4
+  byte loops</td>
  </tr>
- <tr height=12>
-  <td height=12  width=63>CPC6128</td>
-  <td width=133>Arnor BCPL</td>
-  <td width=98>fifo2.b</td>
-  <td width=98>Pi Zero</td>
-  <td width=98>Raspbian</td>
-  <td width=98>Python</td>
-  <td width=98>WiringPi</td>
-  <td width=98>16384</td>
-  <td width=98>2.74</td>
-  <td width=98>5979</td>
+ <tr height=14>
+  <td height=14 class=xl25 width=55>CPC6128</td>
+  <td class=xl26 width=55>AMSDOS</td>
+  <td class=xl26 width=98>Arnor BCPL/asm</td>
+  <td class=xl26 width=41>fifo.b</td>
+  <td class=xl26 width=49>Pi Zero</td>
+  <td class=xl26 width=52>Raspbian</td>
+  <td class=xl26 width=53>Python</td>
+  <td class=xl26 width=53>WiringPi</td>
+  <td class=xl27 width=62>16384</td>
+  <td class=xl27 width=55>4.09</td>
+  <td class=xl27 width=59>4005.9</td>
+  <td class=xl28 width=258>Single byte transfers, checking status each byte</td>
  </tr>
- <tr height=12>
-  <td height=12  width=63>CPC6128</td>
-  <td width=133>Arnor BCPL</td>
-  <td width=98>fifo2.b (byte mode)</td>
-  <td width=98>Pi Zero</td>
-  <td width=98>Raspbian</td>
-  <td width=98>C</td>
-  <td width=98>WiringPi</td>
-  <td width=98>7000</td>
-  <td width=98>0.30</td>
-  <td width=98>46666</td>
+ <tr height=14>
+  <td height=14 class=xl25 width=55>CPC6128</td>
+  <td class=xl26 width=55>AMSDOS</td>
+  <td class=xl26 width=98>Arnor BCPL/asm</td>
+  <td class=xl26 width=41>fifo.b</td>
+  <td class=xl26 width=49>Pi Zero</td>
+  <td class=xl26 width=52>Raspbian</td>
+  <td class=xl26 width=53>Python</td>
+  <td class=xl26 width=53>WiringPi</td>
+  <td class=xl27 width=62>16384</td>
+  <td class=xl27 width=55>0.36</td>
+  <td class=xl27 width=59>45511.1</td>
+  <td class=xl28 width=258>Multi byte transfers, checking status each byte</td>
  </tr>
- <tr height=12>
-  <td height=12  width=63>CPC6128</td>
-  <td width=133>Arnor BCPL</td>
-  <td width=98>fifo2.b (burst mode)</td>
-  <td width=98>Pi Zero</td>
-  <td width=98>Raspbian</td>
-  <td width=98>C</td>
-  <td width=98>WiringPi</td>
-  <td width=98>7000</td>
-  <td width=98>0.16</td>
-  <td width=98>87500</td>
+ <tr height=14>
+  <td height=14 class=xl25 width=55>CPC6128</td>
+  <td class=xl26 width=55>AMSDOS</td>
+  <td class=xl26 width=98>Arnor BCPL/asm</td>
+  <td class=xl26 width=41>fifo.b</td>
+  <td class=xl26 width=49>Pi Zero</td>
+  <td class=xl26 width=52>Raspbian</td>
+  <td class=xl26 width=53>Python</td>
+  <td class=xl26 width=53>WiringPi</td>
+  <td class=xl27 width=62>16384</td>
+  <td class=xl29 width=55>FAIL</td>
+  <td class=xl29 width=59>NA</td>
+  <td class=xl28 width=258>Block transfer mode, no status checks</td>
  </tr>
- <tr height=12>
-  <td height=12  width=63>CPC6128</td>
-  <td width=133>Arnor BCPL</td>
-  <td width=98>fifo2.b (burst mode, unrolled loops)</td>
-  <td width=98>Pi Zero</td>
-  <td width=98>Raspbian</td>
-  <td width=98>C</td>
-  <td width=98>WiringPi</td>
-  <td width=98>7000</td>
-  <td width=98>0.12</td>
-  <td width=98>116666</td>
+ <tr height=14>
+  <td height=14 class=xl25 width=55>CPC6128</td>
+  <td class=xl26 width=55>AMSDOS</td>
+  <td class=xl26 width=98>Arnor BCPL/asm</td>
+  <td class=xl26 width=41>fifo.b</td>
+  <td class=xl26 width=49>Pi Zero</td>
+  <td class=xl26 width=52>Raspbian</td>
+  <td class=xl26 width=53>Python</td>
+  <td class=xl26 width=53>WiringPi</td>
+  <td class=xl27 width=62>16384</td>
+  <td class=xl29 width=55>FAIL</td>
+  <td class=xl29 width=59>NA</td>
+  <td class=xl28 width=258>Block transfer mode, no status checks, unrolled 4
+  byte loops</td>
+ </tr>
+ <tr height=14>
+  <td height=14 class=xl25 width=55>CPC6128</td>
+  <td class=xl26 width=55>AMSDOS</td>
+  <td class=xl26 width=98>Arnor BCPL/asm</td>
+  <td class=xl26 width=41>fifo.b</td>
+  <td class=xl26 width=49>Pi Zero</td>
+  <td class=xl26 width=52>Raspbian</td>
+  <td class=xl26 width=53>C</td>
+  <td class=xl26 width=53>WiringPi</td>
+  <td class=xl27 width=62>16384</td>
+  <td class=xl27 width=55>4.09</td>
+  <td class=xl27 width=59>4005.9</td>
+  <td class=xl28 width=258>Single byte transfers, checking status each byte</td>
+ </tr>
+ <tr height=14>
+  <td height=14 class=xl25 width=55>CPC6128</td>
+  <td class=xl26 width=55>AMSDOS</td>
+  <td class=xl26 width=98>Arnor BCPL/asm</td>
+  <td class=xl26 width=41>fifo.b</td>
+  <td class=xl26 width=49>Pi Zero</td>
+  <td class=xl26 width=52>Raspbian</td>
+  <td class=xl26 width=53>C</td>
+  <td class=xl26 width=53>WiringPi</td>
+  <td class=xl27 width=62>16384</td>
+  <td class=xl27 width=55>0.36</td>
+  <td class=xl27 width=59>45511.1</td>
+  <td class=xl28 width=258>Multi byte transfers, checking status each byte</td>
+ </tr>
+ <tr height=14>
+  <td height=14 class=xl25 width=55>CPC6128</td>
+  <td class=xl26 width=55>AMSDOS</td>
+  <td class=xl26 width=98>Arnor BCPL/asm</td>
+  <td class=xl26 width=41>fifo.b</td>
+  <td class=xl26 width=49>Pi Zero</td>
+  <td class=xl26 width=52>Raspbian</td>
+  <td class=xl26 width=53>C</td>
+  <td class=xl26 width=53>WiringPi</td>
+  <td class=xl27 width=62>16384</td>
+  <td class=xl27 width=55>0.2</td>
+  <td class=xl27 width=59>81920</td>
+  <td class=xl28 width=258>Block transfer mode, no status checks</td>
+ </tr>
+ <tr height=15>
+  <td height=15 class=xl30 width=55>CPC6128</td>
+  <td class=xl31 width=55>AMSDOS</td>
+  <td class=xl31 width=98>Arnor BCPL/asm</td>
+  <td class=xl31 width=41>fifo.b</td>
+  <td class=xl31 width=49>Pi Zero</td>
+  <td class=xl31 width=52>Raspbian</td>
+  <td class=xl31 width=53>C</td>
+  <td class=xl31 width=53>WiringPi</td>
+  <td class=xl32 width=62>16384</td>
+  <td class=xl32 width=55>0.13</td>
+  <td class=xl32 width=59>126030.8</td>
+  <td class=xl24 width=258>Block transfer mode, no status checks, unrolled 4
+  byte loops</td>
  </tr>
 </table>
+
+</body>
+
 </html>
+
 
 ## Hardware Configuration and Options
 
