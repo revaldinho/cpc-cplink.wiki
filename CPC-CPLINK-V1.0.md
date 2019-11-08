@@ -26,7 +26,7 @@ All parts with their Digi-Key reference codes and indicative pricing are listed 
 | Index	| Quantity | Part Number | Manufacturer Part Number | Description | Unit Price | Extended Price GBP |
 | ----- | -------- | ----------- | ------------------------ | ----------- | ---------- | ------------------ |
 | 1	| 1	| 1528-2831-ND	| 4079	| 2X20 SOCKET RISER HEADER FOR RPI	| 1.58	| £1.58 |
-| 2	| 11	| 399-4389-ND	| C330C105K5R5TA | CAP CER 1UF 50V X7R RADIAL	| 0.271	| £2.98 |
+| 2	| 11	| 399-4329-ND‎	| C322C104K5R5TA‎ | CAP CER 1UF 50V X7R RADIAL	| 0.116	| £1.27 |
 | 3	| 1	| S1011EC-40-ND	| PRPC040SAAN-RC | CONN HEADER VERT 40POS 2.54MM | 0.53	| £0.53 |
 | 4	| 4	| AE9992-ND	| A 16-LC-TT	| CONN IC DIP SOCKET 16POS TIN	| 0.2	| £0.80 |
 | 5	| 1	| 296-9251-5-ND	| CD74HCT126E	| IC BUF NON-INVERT 5.5V 14DIP	| 0.49	| £0.49 |
@@ -40,9 +40,9 @@ All parts with their Digi-Key reference codes and indicative pricing are listed 
 | 13	| 5	| AE9989-ND	| A 14-LC-TT	| CONN IC DIP SOCKET 14POS TIN	| 0.18	| £0.90 |
 | 14	| 2	| S9344-ND	| SPC02SVJN-RC	| CONN JUMPER SHORTING .100" GOLD | 0.11 | £0.22 |
 | 15	| 1	| 3M157291-ND	| 30350-5002HB	| CONN HEADER R/A 50POS 2.54MM	| 0.9	| £0.90 |
-|	|	|		| |  |	Subtotal 	| £14.98 |
-|	|	|		| |  |	VAT	| £3.00  |
-|	|	|		| |  |	Total	| £17.98 |
+|	|	|		| |  |	Subtotal 	| £12.70 |
+|	|	|		| |  |	VAT	| £2.54  |
+|	|	|		| |  |	Total	| £15.24 |
 
 ## Build Options
 
