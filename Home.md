@@ -25,9 +25,11 @@ All code and documentation for this project is made available under the GPL3 ope
 
 ### Status
 
-A first version of the card has been built and tested successfully. The prototype uses a small (but sadly now obsolete) Xilinx XC9536-PC44 CPLD to implement all logic other than level shifters and the FIFOs.
+Fully tested and working.
 
-A second version of the card has been designed which uses only standard, through hole mounted, 74 Series ICs. New PCBs for this card should be available in early November. All behaviour should be identical between the two cards, so the prototypes are still good for all software development while waiting for the final version.
+An initial prototype using a small (but sadly now obsolete) Xilinx XC9536-PC44 CPLD to implement all logic other than level shifters and the FIFOs was built first and tested successfully.
+
+The design was then ported into standard, through hole mounted, 74 Series ICs. This version of the card has now been built and tested also, running exactly the same tests and software as the original.
 
 ## Co-processor Interface
 
@@ -662,6 +664,52 @@ rt
   <td class=xl32 width=55>0.13</td>
   <td class=xl32 width=59>126030.8</td>
   <td class=xl24 width=258>Block transfer mode, no status checks, unrolled 4
+  byte loops</td>
+ </tr>
+ </tr>
+ <tr height=15>
+  <td height=15 class=xl30 width=55>CPC6128</td>
+  <td class=xl31 width=55>AMSDOS</td>
+  <td class=xl31 width=98>C (SDCC/CPCTelera) + fiflib.s</td>
+  <td class=xl31 width=41>fifo.c</td>
+  <td class=xl31 width=49>Pi Zero</td>
+  <td class=xl31 width=52>Raspbian</td>
+  <td class=xl31 width=53>C</td>
+  <td class=xl31 width=53>WiringPi</td>
+  <td class=xl32 width=62>16384</td>
+  <td class=xl32 width=55>1.42</td>
+  <td class=xl32 width=59></td>
+  <td class=xl24 width=258>Single Byte Transfers, full status checks</td>
+ </tr>
+ </tr>
+ <tr height=15>
+  <td height=15 class=xl30 width=55>CPC6128</td>
+  <td class=xl31 width=55>AMSDOS</td>
+  <td class=xl31 width=98>C (SDCC/CPCTelera) + fifolib.s</td>
+  <td class=xl31 width=41>fifo.c</td>
+  <td class=xl31 width=49>Pi Zero</td>
+  <td class=xl31 width=52>Raspbian</td>
+  <td class=xl31 width=53>C</td>
+  <td class=xl31 width=53>WiringPi</td>
+  <td class=xl32 width=62>16384</td>
+  <td class=xl32 width=55>0.33</td>
+  <td class=xl32 width=59></td>
+  <td class=xl24 width=258>Block transfer mode, unrolled 2 byte loops</td>
+ </tr>
+ </tr>
+ <tr height=15>
+  <td height=15 class=xl30 width=55>CPC6128</td>
+  <td class=xl31 width=55>AMSDOS</td>
+  <td class=xl31 width=98>C (SDCC/CPCTelera) + fifolib.s</td>
+  <td class=xl31 width=41>fifo.c</td>
+  <td class=xl31 width=49>Pi Zero</td>
+  <td class=xl31 width=52>Raspbian</td>
+  <td class=xl31 width=53>C</td>
+  <td class=xl31 width=53>WiringPi</td>
+  <td class=xl32 width=62>16384</td>
+  <td class=xl32 width=55>0.16</td>
+  <td class=xl32 width=59></td>
+  <td class=xl24 width=258>Block transfer mode, no status checks, unrolled 2
   byte loops</td>
  </tr>
 </table>
