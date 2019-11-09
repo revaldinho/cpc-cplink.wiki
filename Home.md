@@ -678,7 +678,7 @@ rt
   <td class=xl31 width=53>WiringPi</td>
   <td class=xl32 width=62>16384</td>
   <td class=xl32 width=55>1.42</td>
-  <td class=xl32 width=59></td>
+  <td class=xl32 width=59>11538</td>
   <td class=xl24 width=258>Single Byte Transfers, full status checks</td>
  </tr>
  </tr>
@@ -693,7 +693,7 @@ rt
   <td class=xl31 width=53>WiringPi</td>
   <td class=xl32 width=62>16384</td>
   <td class=xl32 width=55>0.33</td>
-  <td class=xl32 width=59></td>
+  <td class=xl32 width=59>49648</td>
   <td class=xl24 width=258>Block transfer mode, unrolled 2 byte loops</td>
  </tr>
  </tr>
@@ -708,7 +708,7 @@ rt
   <td class=xl31 width=53>WiringPi</td>
   <td class=xl32 width=62>16384</td>
   <td class=xl32 width=55>0.16</td>
-  <td class=xl32 width=59></td>
+  <td class=xl32 width=59>102400</td>
   <td class=xl24 width=258>Block transfer mode, no status checks, unrolled 2
   byte loops</td>
  </tr>
