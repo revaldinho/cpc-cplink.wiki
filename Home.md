@@ -221,15 +221,19 @@ and you should see something like this
 
 ![Loopback screenshot](https://raw.githubusercontent.com/revaldinho/cpc-cplink/master/doc/RPi_loopback_scrn.png)
 
-Theoretically the data rate that the CPC can support is around 50KBytes/s (if checking the status flag for each byte), but you will see numbers much lower than this with this demo. The main limitation here is the CPC BASIC loop: even without checking flags the loop takes around 13s to execute. Enabling the Pi adds nothing measurable to that and RPi.GPIO is known as one of the slower libraries executing in an interpreted language here. 
+The CPC can support a data rate of around 50KBytes/s (if checking the status flag for each byte), but you will see numbers much lower than this with this BASIC demo. The main limitation here is the CPC BASIC loop: even without checking flags the loop takes around 13s to execute. Enabling the Pi adds nothing measurable to that and RPi.GPIO is known as one of the slower libraries executing in an interpreted language here. 
 
-So, some faster CPC code is called for to do a better job and as a first stab at this there is a BCPL version of the CPC FIFO code in the sw/cpc_bcpl directory. This one is intended for compiling with Arnor's CPC BCPL and is already orders of magnitude faster than the BASIC. Here's the screenshot from the BCPL run with the Raspberry Pi still executing the same Python code, showing a 3675 Bytes/s transfer rate:
+So, some faster CPC code is called for to do a better job and as a first stab at this there is a BCPL version of the CPC FIFO code in the sw/cpc_bcpl directory. This one is intended for compiling with Arnor's CPC BCPL and is already more than 20x faster than the BASIC when reading/writing a single byte at a time. More impressive speedups are possible using the fifolib.b library (written in assembler) to send/receive strings of bytes instead. With these libraries, rates of about 6KBytes/s can be achieved and at this point it's the interpreted Python on the Raspberry Pi which is the bottleneck. Moving to [C with the WiringPi library](https://github.com/revaldinho/cpc-cplink/blob/master/sw/rpi_c/loopback_wpi.c) on the Pi and that 50KBytes/s data rate can be obtained. 
 
-![BCPL Loopback screenshot](https://raw.githubusercontent.com/revaldinho/cpc-cplink/master/doc/RPi_loopback_BCPL.png)
-
-An improved [BCPL Example](https://github.com/revaldinho/cpc-cplink/blob/master/sw/cpc_bcpl/fifo2.b) makes better use of the buffer by reading and writing until the buffer is empty or full respectively. This boosts the throughput to about 6KBytes/s. At this point it's the interpreted Python on the Raspberry Pi which is the bottleneck, so finally an [example in C](https://github.com/revaldinho/cpc-cplink/blob/master/sw/rpi_c/loopback_wpi.c) is provided, again using the WiringPi library, and now with this running on the Pi a data rate of over 45KBytes/s can be obtained. In fact the Pi Zero is able to keep up with the CPC, so moving to a block transfer mode where only the Pi checks the FIFO flags can double this data rate, as shown in the screenshot below.
+In fact the Pi Zero is able to keep up with the CPC, so moving to a block transfer mode where only the Pi checks the FIFO flags can more than double this data rate, as shown in the screenshot below.
 
 ![BCPL Loopback screenshot](https://raw.githubusercontent.com/revaldinho/cpc-cplink/master/doc/RPi_C_loopback_BCPL.png)
+
+Finally, a version of the fifolib is provided for use with SDCC (CPCTelera) together with another program example in the sw/cpc_cpct directory. The C code is better than Arnor's BCPL when dealing with the byte-at-a-time scenario, but for all the other runs which spend most of their time in the assembler coded libraries, the run times are about the same.
+
+All the example progams are provided in the sw/ directory.
+
+Note that the blind block transfers aren't 100% reliable with the RaspberryPi Zero. Faster RPis with more cores may do better is with, but really this kind of block transfer needs to be accompanied by some kind of error checking protocol which can schedule packet retransmission. This maybe worthwhile for things like a mass-storage application, but for sending smaller packets the 50KBytes/s using the full handshaking are 100% reliable and will be easier to use.
 
 Below is a table showing data rates from combining the various example loopback programs for CPC and RaspberryPi Zero:
 
