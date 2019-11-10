@@ -14,7 +14,7 @@ The card provides an easy to use parallel interface between the processors using
 
 FIFO based operation ensures all key timing requirements are handled by the board, so that any co-processor can be easily interfaced without needing to run bare-metal, timing critical code. e.g. A Raspberry Pi running a full Rasbian (Linux) distribution and a relatively low performance language like Python is perfectly suitable. This kind of co-processor could make some of its own OS resources available to the CPC, for example an SD card interface, timers, serial links etc.
 
-The board has a convenient connector to allow a RaspberryPi Zero to be plugged directly into the back of the card and powered from the FIFO card itself. Other Pis will fit (although access to the HDMI port is awkward at the bottom of the card), but can more easily be connected using a short 50W ribbon cable. Many other CPUs including Arduino, Teensy, ChipKit, PIC MPUs can be connected with a suitable cable adapter. The board is compatible with both 3V3 and 5V signalling (3V3 coprocessors need to supply a 3V3 reference voltage to the card via a dedicated pin on the connector).
+The board has a convenient connector to allow a RaspberryPi Zero to be plugged directly into the back of the card and powered from the FIFO card itself. Other Pis will fit (although access to the HDMI port is awkward at the bottom of the card), but can more easily be connected using a short 50W ribbon cable. Many other CPUs including Arduino, Teensy, ChipKit, PIC MPUs can be connected with a suitable cable adapter. 
 
 ## Key Features
 
@@ -23,6 +23,7 @@ Here is a list of the key features:
 * suitable for all CPC models
  * uses a 50W box connector for compatibility with popular expansion boards
 * compatible with external processors using either 5V or 3.3V IO signalling
+ * 3V3 coprocessors need to supply a 3V3 reference voltage to the card via a dedicated connector pin
 * RaspberryPi compatible socket on rear
  * plug in a Pi Zero and power directly from the FIFO card
  * other (larger) Pi models or other CPUs incl. Arduino, Teensy can connect with a cable adapter
