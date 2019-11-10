@@ -17,7 +17,7 @@ Note that the connector on the bottom edge should be a right-angled type (as lis
 
 ## Bill of Materials
 
-PCBs will be available from SeeedStudio once the final board design has been verified.
+PCBs are available directly from [SeeedStudio's gallery pages](https://www.seeedstudio.com/CPC-CPLINK-a-co-processor-interface-card-for-the-Amstrad-CPC-range-of-computers-g-1258738).
 
 A complete Bill of Materials is provided at [Digi-key](https://www.digikey.co.uk/short/pnv7fc).
 
