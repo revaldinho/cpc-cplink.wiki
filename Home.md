@@ -826,10 +826,10 @@ Depending on the FIFO board supply from the CPC it may be possible to power othe
 
 ## Construction Details
 
-More notes on board construction are provided on the following pages:
+The recommended build version is v1.0, using all standard 74 series components. Full details of the CPLD based prototype design and build are still available in the project and more notes on board construction for both versions are provided on the following pages:
 
-- [v1.0 CPC-CPLink Construction](https://github.com/revaldinho/cpc-cplink/wiki/CPC-CPLINK-V1.0)
-- [v0.2 Prototype Construction](https://github.com/revaldinho/cpc-cplink/wiki/CPC-CPLINK-v0.2-Prototype)
+- [v1.0 CPC-CPLink Construction](https://github.com/revaldinho/cpc-cplink/wiki/CPC-CPLINK-v1.0-Construction)
+- [v0.2 Prototype Construction](https://github.com/revaldinho/cpc-cplink/wiki/CPC-CPLINK-v0.2-Construction)
 
 ## License
 
