@@ -54,4 +54,13 @@ Jumper J2 is the power connector for HDR2, allowing the FIFO card to power the c
 
 All programs and data files in this project are made available under the terms of the [GNU General Public License v3.](https://github.com/revaldinho/cpc_ram_expansion/blob/master/LICENSE)
 
+## Gallery
 
+![Front View](https://github.com/revaldinho/cpc-cplink/blob/master/doc/V1.0_assembled_front.jpg)
+*Top View of assembled card*
+
+![Rear View](https://github.com/revaldinho/cpc-cplink/blob/master/doc/V1.0_assembled_rear.jpg)
+*Rear View of assembled card - note Pi connector attached to the rear*
+
+![Rear View](https://github.com/revaldinho/cpc-cplink/blob/master/doc/V1.0_assembled_rear_withPi.jpg)
+*Rear View of assembled card with RaspberryPi Zero in place*
