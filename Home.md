@@ -803,7 +803,12 @@ Note that only the pins of the original RaspberryPi's 26W connector are used, so
 
 ### Coprocessor UART Interface
 
-When using a RaspberryPi the Pi's UART RxD and Txd Signals are both brought out to pins on a three pin header so that a serial debugger can be easily connected. Arduinos offer similar features so when adapting one of those into the 40 way socket these pins should connect to the appropriate Arduino IOs.
+When using a RaspberryPi the Pi's UART RxD and TxD Signals are both brought out to pins on a three pin header so that a serial debugger can be easily connected. Arduinos offer similar features so when adapting one of those into the 40 way socket these pins should connect to the appropriate Arduino IOs.
+
+![Header Detail](https://raw.githubusercontent.com/revaldinho/cpc-cplink/master/doc/HeaderDetail.jpg)
+*UART Pins and Header Details*
+
+To use the RaspberryPi serial port, the Pi's serial terminal needs to be enabled (usually done via the raspi-config utility) and then a USB/TTL serial cable can be used with the data-rate set to 115200.
 
 ### Power and Voltage Selection
 
