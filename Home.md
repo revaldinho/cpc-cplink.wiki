@@ -233,7 +233,7 @@ Finally, a version of the fifolib is provided for use with SDCC (CPCTelera) toge
 
 All the example progams are provided in the sw/ directory.
 
-Note that the blind block transfers aren't 100% reliable with the RaspberryPi Zero. Faster RPis with more cores may do better is with, but really this kind of block transfer needs to be accompanied by some kind of error checking protocol which can schedule packet retransmission. This maybe worthwhile for things like a mass-storage application, but for sending smaller packets the 50KBytes/s using the full handshaking are 100% reliable and will be easier to use.
+Note that the blind block transfers aren't 100% reliable with the RaspberryPi Zero. Faster RPis with more cores may do better is with, but really this kind of block transfer needs to be accompanied by some kind of error checking protocol which can schedule packet retransmission. This maybe worthwhile for things like a mass-storage application, but for sending smaller packets the 50KBytes/s rates using the full handshaking are 100% reliable and will be easier to use.
 
 Below is a table showing data rates from combining the various example loopback programs for CPC and RaspberryPi Zero:
 
