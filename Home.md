@@ -4,7 +4,7 @@
 
 A co-processor link card for Amstrad CPC Computers
 
-![Board Front Image](https://raw.githubusercontent.com/revaldinho/cpc-cplink/master/doc/CPCCPLINKFront.jpg)
+![Board Front Image](https://raw.githubusercontent.com/revaldinho/cpc-cplink/master/doc/V1.0_assembled_front.jpg)
 
 ## Outline
 
@@ -835,3 +835,11 @@ The recommended build version is v1.0, using all standard 74 series components. 
 ## License
 
 All programs and data files in this project are made available under the terms of the [GNU General Public License v3.](https://github.com/revaldinho/cpc_ram_expansion/blob/master/LICENSE)
+
+## Gallery
+
+![Board Front Image](https://raw.githubusercontent.com/revaldinho/cpc-cplink/master/doc/ExpBoardAndCPCCPLINK2.jpg)
+*CPC-CPlink Plugged into the [4 slot expansion board](https://github.com/revaldinho/cpc_ram_expansion/wiki/CPC-Expansion-Backplane)*
+
+![Board Front Image](https://raw.githubusercontent.com/revaldinho/cpc-cplink/master/doc/ExpBoardCPCLINK_rear.jpg)
+*Rear view of CPC-CPlink Plugged into the [4 slot expansion board](https://github.com/revaldinho/cpc_ram_expansion/wiki/CPC-Expansion-Backplane) with Pi Zero Attached*
