@@ -843,3 +843,7 @@ All programs and data files in this project are made available under the terms o
 
 ![Board Front Image](https://raw.githubusercontent.com/revaldinho/cpc-cplink/master/doc/ExpBoardCPCLINK_rear.jpg)
 *Rear view of CPC-CPlink Plugged into the [4 slot expansion board](https://github.com/revaldinho/cpc_ram_expansion/wiki/CPC-Expansion-Backplane) with Pi Zero Attached*
+
+![Board Front Image](https://raw.githubusercontent.com/revaldinho/cpc-cplink/master/doc/OldSchoolReunion.jpg)
+* Old School Reunion - the CPC-CPlink together with the [512KByte CPC6128 RAM Expansion card](https://github.com/revaldinho/cpc_ram_expansion/wiki/'Old-School'-CPC6128-512K-RAM-Expansion-Card) and [4 slot expansion board](https://github.com/revaldinho/cpc_ram_expansion/wiki/CPC-Expansion-Backplane)*
+
