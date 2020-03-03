@@ -21,13 +21,13 @@ The board has a convenient connector to allow a RaspberryPi Zero to be plugged d
 Here is a list of the key features:
 
 * suitable for all CPC models
- * uses a 50W box connector for compatibility with popular expansion boards
+  * uses a 50W box connector for compatibility with popular expansion boards
 * compatible with external processors using either 5V or 3.3V IO signalling
- * 3V3 coprocessors need to supply a 3V3 reference voltage to the card via a dedicated connector pin
+  * 3V3 coprocessors need to supply a 3V3 reference voltage to the card via a dedicated connector pin
 * RaspberryPi compatible socket on rear
- * plug in a Pi Zero and power directly from the FIFO card
- * other (larger) Pi models or other CPUs incl. Arduino, Teensy can connect with a cable adapter
- * dedicated UART pins on front side of card for connection through to co-processor
+  * plug in a Pi Zero and power directly from the FIFO card
+  * other (larger) Pi models or other CPUs incl. Arduino, Teensy can connect with a cable adapter
+  * dedicated UART pins on front side of card for connection through to co-processor
 * Simple access protocol
   * Byte wide, 16 byte deep FIFO in both directions with status flags
   * separate status register and data register mapped into CPC IO port space
@@ -233,7 +233,7 @@ Finally, a version of the fifolib is provided for use with SDCC (CPCTelera) toge
 
 All the example progams are provided in the sw/ directory.
 
-Note that the blind block transfers aren't 100% reliable with the RaspberryPi Zero. Faster RPis with more cores may do better is with, but really this kind of block transfer needs to be accompanied by some kind of error checking protocol which can schedule packet retransmission. This maybe worthwhile for things like a mass-storage application, but for sending smaller packets the 50KBytes/s rates using the full handshaking are 100% reliable and will be easier to use.
+Note that the blind block transfers aren't 100% reliable with the RaspberryPi Zero. Faster RPis with more cores may do better, but really this kind of block transfer needs to be accompanied by some kind of error checking protocol which can schedule packet retransmission. This maybe worthwhile for things like a mass-storage application, but for sending smaller packets the 50KBytes/s rates using the full handshaking are 100% reliable and will be easier to use.
 
 Below is a table showing data rates from combining the various example loopback programs for CPC and RaspberryPi Zero:
 
